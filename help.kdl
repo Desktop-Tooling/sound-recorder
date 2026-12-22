@@ -1,0 +1,57 @@
+command "sound-recorder" {
+    title "Sound Recorder"
+    summary "Record, browse SPL waveform cards, play at variable speed, mark, normalize, trim, and safely rename voice recordings."
+    description "Modern Windows Sound Recorder replacement built in D, Dew/DUI, tgc, and soundproc with configurable storage folder, lock-free safe rename, card grid SPL previews, native M4A/WAV encoding, and WASAPI capture."
+    homepage "https://github.com/Desktop-Tooling/sound-recorder"
+    issues "https://github.com/Desktop-Tooling/sound-recorder/issues"
+    topic "start" {
+        summary "Common commands to run first"
+        inline #true
+        content "sound-recorder [command] [options]"
+        example "Launch the desktop Sound Recorder GUI" "sound-recorder"
+        example "List recordings as JSON" "sound-recorder list --dir \"A:\\Documents\\Sound recordings\" --json"
+        example "Probe audio metadata without locking the file" "sound-recorder probe recording.m4a"
+        example "Compute fixed-slice SPL buckets" "sound-recorder spl recording.m4a --slice 10 --buckets 16"
+        example "Safely rename a recording and sidecars" "sound-recorder rename old.m4a new.m4a"
+    }
+    topic "commands" {
+        summary "Subcommands"
+        inline #true
+        topic "gui" {
+            summary "Launch the desktop Sound Recorder GUI (default when no subcommand is given)"
+            content "sound-recorder [gui]"
+        }
+        topic "list" {
+            summary "List recordings in the configured or overridden folder"
+            content "sound-recorder list [--dir <path>] [--json]"
+            dominance "high" {
+                option "--dir" "Override recordings folder"
+                option "--json" "Emit JSON output"
+            }
+        }
+        topic "probe" {
+            summary "Probe audio format metadata without locking the file"
+            content "sound-recorder probe <path>"
+        }
+        topic "spl" {
+            summary "Compute SPL/waveform envelope buckets for a recording"
+            content "sound-recorder spl <path> [--slice <seconds>] [--buckets <count>]"
+            dominance "high" {
+                option "--slice" "Fixed slice duration in seconds (default: full)"
+                option "--buckets" "Number of output buckets (default: 64)"
+            }
+        }
+        topic "rename" {
+            summary "Safely rename a recording and its sidecars with lock-retry backoff"
+            content "sound-recorder rename <old-path> <new-path>"
+        }
+        topic "smoke" {
+            summary "Run a headless DUI light+dark layout smoke check"
+            content "sound-recorder smoke"
+        }
+        topic "version" {
+            summary "Print version information"
+            content "sound-recorder version"
+        }
+    }
+}

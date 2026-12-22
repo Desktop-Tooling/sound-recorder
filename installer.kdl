@@ -1,0 +1,31 @@
+installer {
+    name "Sound Recorder"
+    version "0.1.0"
+    id "DesktopTooling.SoundRecorder"
+    publisher "Desktop-Tooling"
+    description "Modern D + Dew/DUI sound recorder with SPL waveform card grid, configurable folder, and lock-free rename"
+    plugin "nsis"
+    app-kind "gui"
+    exe "sound-recorder-gui.exe"
+    path-mode "shim"
+    shim-scope "user"
+    extras {
+        installDir "$LOCALAPPDATA\\Programs\\SoundRecorder"
+        outFile "SoundRecorder-0.1.0-windows-x64-setup.exe"
+        startMenuName "Sound Recorder"
+        startMenuComment "Record, browse SPL waveform cards, play, mark, normalize, trim, and rename voice recordings"
+        productCode "{92C14B8F-55E1-4B83-A102-8C2F5D71A001}"
+        requestExecutionLevel "user"
+        upgradeCode "{A7F31E40-23B8-4E19-9D71-41F8B56C1001}"
+    }
+    files {
+        file "sound-recorder-gui.exe"
+        file "sound-recorder.exe"
+        file "vello_bridge.dll"
+        file "LICENSE"
+        file "README.md"
+    }
+    shims {
+        shim "sound-recorder" target="sound-recorder.exe"
+    }
+}

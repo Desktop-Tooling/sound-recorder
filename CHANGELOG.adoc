@@ -1,0 +1,10 @@
+= changelog
+
+== 2026-12-22
+
+=== Initial release (0.1.0)
+
+* Built D + Dew/DUI + `soundproc` + `tgc` Sound Recorder replacement with configurable storage folder (`config.kdl`).
+* Added lock-free atomic rename (memory-backed playback + sidecar migration).
+* Added SPL / volume-vs-time waveform card grid with `Full` vs `Fixed` slice modes (`10s`/`30s`/`60s`), studio waveform stage, markers, live mic selector, variable speed (`0.5x`–`2x`), normalize/trim actions, and Settings → Updates & Diagnostics (`app-essentials`).
+* Added `prohelp` CLI (`list`, `probe`, `spl`, `rename`, `smoke`) with `--json`.
