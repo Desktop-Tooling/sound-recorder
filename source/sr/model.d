@@ -1,7 +1,7 @@
 /// Domain model for recordings, SPL previews, lock-free rename, DSP actions, and formatting.
 module sr.model;
 
-import dui.waveform : SplBarSample, WaveformMarker;
+import dui.display.waveform : SplBarSample, WaveformMarker;
 import soundproc;
 import sr.config;
 import std.algorithm : sort;
