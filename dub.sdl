@@ -10,7 +10,7 @@ sourcePaths "source"
 importPaths "source"
 
 dependency "soundproc" repository="git+https://github.com/dlang-supplemental/soundproc.git" version="ebdb4557db5409debacb61e2bff8c4715e14c33c"
-dependency "dui" version="~>0.8.15"
+dependency "dui" version="~>0.8.20"
 dependency "dew" version="~>0.1.31"
 dependency "tgc" version="~>0.2.0"
 dependency "prohelp" version="~>0.9.0"
